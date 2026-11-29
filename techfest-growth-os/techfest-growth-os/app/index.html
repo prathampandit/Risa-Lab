@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Techfest Growth OS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">TF</div>
+        <div>
+          <div class="brand-name">Techfest Growth OS</div>
+          <div class="brand-tag">Growth intelligence</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span><span>Overview</span></button>
+        <button class="nav-item" data-view="campaigns"><span>◫</span><span>Campaigns</span></button>
+        <button class="nav-item" data-view="strategy"><span>◎</span><span>Growth strategy</span></button>
+        <button class="nav-item" data-view="simulator"><span>◔</span><span>What-if simulator</span></button>
+        <button class="nav-item" data-view="tasks"><span>✓</span><span>Execution tasks</span></button>
+        <button class="nav-item" data-view="analyst"><span>✦</span><span>AI Growth Analyst</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="live-dot"><span></span><b id="dataStatus">Connecting...</b></div>
+        <button class="sidebar-reset" id="resetDataBtn">Reset demo data</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow" id="viewEyebrow">PROPOSED PLAN OVERVIEW</div>
+          <h1 id="viewTitle">Techfest, IIT Bombay</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="simulation-badge">Proposed targets · not approved</span>
+        </div>
+      </header>
+
+      <section class="view" id="view-dashboard">
+        <div id="eventHero"></div>
+        <div class="section-heading">
+          <div><span class="eyebrow">ATTENDEE GROWTH PLAN</span><h2>Growth targets</h2></div>
+          <div class="dashboard-actions">
+            <span class="snapshot-time" id="snapshotTime" aria-live="polite">Proposed planning model</span>
+          </div>
+        </div>
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="dashboard-grid">
+          <div class="panel funnel-panel">
+            <div class="panel-head">
+              <div><span class="eyebrow">BASE-CASE MODEL</span><h3>Reach to attendance funnel</h3></div>
+            </div>
+            <div id="funnelChart"></div>
+          </div>
+          <div class="panel trend-panel">
+            <div class="panel-head"><div><span class="eyebrow">PROPOSED OUTCOMES</span><h3>Attendance scenarios vs capacity</h3></div></div>
+            <canvas id="trendChart" height="210"></canvas>
+          </div>
+        </div>
+
+        <div class="dashboard-grid lower">
+          <div class="panel">
+            <div class="panel-head"><div><span class="eyebrow">STRETCH CASE</span><h3>Ranked strategy contributions</h3></div></div>
+            <div id="rankedCampaigns"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><div><span class="eyebrow">HISTORICAL REFERENCE · CAMPUSFEST 2025</span><h3>Evidence to plan against</h3></div></div>
+            <div id="growthInsights"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view hidden" id="view-campaigns">
+        <div class="view-toolbar">
+          <div class="filter-row">
+            <input id="campaignSearch" class="search-input" placeholder="Search initiatives">
+            <select id="campaignStatusFilter"><option value="">All statuses</option><option>Active</option><option>Planned</option><option>Paused</option><option>Completed</option></select>
+          </div>
+          <div class="toolbar-actions">
+            <div class="segmented" id="campaignViewToggle"><button class="active" data-mode="cards">Cards</button><button data-mode="table">Table</button></div>
+            <button class="btn btn-primary" id="newCampaignBtn">+ New campaign</button>
+          </div>
+        </div>
+        <div id="campaignCards" class="campaign-grid"></div>
+        <div id="campaignTableView" class="hidden panel table-panel"><div class="table-wrap"><table class="data-table" id="campaignsTable"></table></div></div>
+      </section>
+
+      <section class="view hidden" id="view-strategy">
+        <div class="strategy-header panel">
+          <div><span class="eyebrow">TECHFEST · PROPOSED STRATEGY</span><h2>Five ranked initiatives</h2><p>Stretch-case attendee contributions; the conversion initiative is enabling and not additive.</p></div>
+          <button class="btn btn-primary" id="openSimulatorBtn">Open what-if simulator</button>
+        </div>
+        <div class="strategy-layout">
+          <div id="strategyCards" class="strategy-grid"></div>
+          <div class="panel"><div class="panel-head"><div><span class="eyebrow">ALLOCATED BUDGET</span><h3>Strategy mix</h3></div></div><canvas id="budgetChart" height="260"></canvas></div>
+        </div>
+        <div class="panel strategy-thresholds">
+          <div class="panel-head"><div><span class="eyebrow">MEASUREMENT PLAN</span><h3>Scale, stop and respond thresholds</h3></div></div>
+          <div class="table-wrap"><table class="data-table" id="thresholdsTable"></table></div>
+        </div>
+        <div class="panel roadmap-panel">
+          <div class="panel-head"><div><span class="eyebrow">PROPOSED ROLLOUT</span><h3>30 / 60 / 90-day roadmap</h3></div></div>
+          <div class="roadmap-grid" id="roadmapGrid"></div>
+          <p class="roadmap-guardrail">Guardrail: any single-week budget shift above 15% requires a Simulator pre-check.</p>
+        </div>
+      </section>
+
+      <section class="view hidden" id="view-simulator">
+        <div class="sim-layout">
+          <div class="panel sim-controls">
+            <div class="panel-head"><div><span class="eyebrow">PROPOSED SCENARIO</span><h3>What-if Simulator</h3></div><span class="simulation-badge">Projection</span></div>
+            <label>Total marketing budget <output id="simBudgetOut"></output><input id="simBudget" type="range" min="200000" max="450000" step="1"></label>
+            <label>Reach → engaged conversion <output id="simRegOut"></output><input id="simReg" type="range" min="70" max="100" step="0.1"></label>
+            <label>Engaged → registration conversion <output id="simEngagedOut"></output><input id="simEngaged" type="range" min="70" max="100" step="0.1"></label>
+            <label>Registration → confirmation conversion <output id="simConfirmOut"></output><input id="simConfirm" type="range" min="70" max="100" step="0.1"></label>
+            <label>Confirmed → attendance conversion <output id="simAttendOut"></output><input id="simAttend" type="range" min="50" max="95" step="0.1"></label>
+            <label>Event capacity <output id="simCapacityOut"></output><input id="simCapacity" type="range" min="3000" max="6000" step="1"></label>
+            <label>Target attendance <output id="simTargetOut"></output><input id="simTarget" type="range" min="2000" max="4500" step="1"></label>
+            <p class="sim-assumption">Reach scales proportionally from the base-case budget. Funnel rates are rounded assumptions, so outputs may differ by one attendee from deck headline totals.</p>
+          </div>
+          <div class="sim-results" id="simResults"></div>
+        </div>
+      </section>
+
+      <section class="view hidden" id="view-tasks">
+        <div class="view-toolbar">
+          <div class="filter-row">
+            <select id="taskOwnerFilter"><option value="">All owners</option></select>
+            <select id="taskCampaignFilter"><option value="">All campaigns</option></select>
+            <select id="taskPriorityFilter"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+          </div>
+          <div class="toolbar-actions">
+            <div class="segmented" id="taskViewToggle"><button class="active" data-mode="kanban">Kanban</button><button data-mode="list">List</button></div>
+            <button class="btn btn-primary" id="newTaskBtn">+ New task</button>
+          </div>
+        </div>
+        <div id="taskSummary" class="task-summary"></div>
+        <div id="taskKanban" class="kanban"></div>
+        <div id="taskListView" class="hidden panel table-panel"><div class="table-wrap"><table class="data-table" id="tasksTable"></table></div></div>
+      </section>
+
+      <section class="view hidden" id="view-analyst">
+        <div class="analyst-layout">
+          <div class="panel analyst-card">
+            <div class="panel-head"><div><span class="eyebrow">TECHFEST PLANNING COPILOT</span><h3>AI Growth Analyst</h3></div><span class="analyst-status" id="analystModeNote">Preparing analysis engine</span></div>
+            <div class="chat-log" id="chatLog"></div>
+            <div class="chat-suggestions" id="chatSuggestions"></div>
+            <form class="chat-input-row" id="chatForm"><input id="chatInput" placeholder="Ask about targets, initiatives, thresholds or scenarios…" autocomplete="off"><button class="btn btn-primary" type="submit">Send</button></form>
+          </div>
+          <aside class="panel analyst-context">
+            <span class="eyebrow">DATA CONTEXT</span>
+            <h3>Planning inputs</h3>
+            <div id="analystContext"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/analyst.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

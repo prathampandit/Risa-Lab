@@ -1,0 +1,12 @@
+{
+  "id": "targets_v1",
+  "effective_at": "2026-09-01",
+  "historical_reference_actual_attendees": 2050,
+  "base_case_target": 2766,
+  "stretch_case_target": 3766,
+  "base_case_budget": 313587,
+  "stretch_case_budget": 398023,
+  "committed_target": "base",
+  "notes": "Historical reference = CampusFest 2025 (different festival, same model). Base/stretch are proposed Techfest projections, not Techfest's own past results.",
+  "is_simulated": true
+}

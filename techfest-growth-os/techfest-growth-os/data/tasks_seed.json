@@ -1,0 +1,96 @@
+[
+  {
+    "id": "task_1",
+    "title": "Recruit 40 partner-college ambassadors",
+    "campaign_id": "camp_ambassadors",
+    "owner": "Priya Nair",
+    "deadline": "2026-12-05",
+    "priority": "High",
+    "status": "In Progress",
+    "comments": [
+      "Week 1: 22 of 40 recruited across 9 colleges."
+    ],
+    "is_simulated": true
+  },
+  {
+    "id": "task_2",
+    "title": "Sign MOUs with 25 Mumbai college clubs",
+    "campaign_id": "camp_partnerships",
+    "owner": "Priya Nair",
+    "deadline": "2026-12-15",
+    "priority": "High",
+    "status": "In Progress",
+    "comments": [
+      "14 MOUs signed as of last sync."
+    ],
+    "is_simulated": true
+  },
+  {
+    "id": "task_3",
+    "title": "Launch referral group-booking incentive",
+    "campaign_id": "camp_referral",
+    "owner": "Dev Kulkarni",
+    "deadline": "2026-12-10",
+    "priority": "High",
+    "status": "Not Started",
+    "comments": [],
+    "is_simulated": true
+  },
+  {
+    "id": "task_4",
+    "title": "A/B test 3 new Paid Social creatives",
+    "campaign_id": "camp_paid_creator",
+    "owner": "Arjun Mehta",
+    "deadline": "2026-12-01",
+    "priority": "Medium",
+    "status": "In Progress",
+    "comments": [
+      "First creative set live; CTR +12% vs. control."
+    ],
+    "is_simulated": true
+  },
+  {
+    "id": "task_5",
+    "title": "Pause Creator Partners spend above \u20b930k/mo pending CAC review",
+    "campaign_id": "camp_paid_creator",
+    "owner": "Arjun Mehta",
+    "deadline": "2026-11-25",
+    "priority": "High",
+    "status": "Not Started",
+    "comments": [],
+    "is_simulated": true
+  },
+  {
+    "id": "task_6",
+    "title": "Build WhatsApp reminder sequence for confirmed registrants",
+    "campaign_id": "camp_conversion",
+    "owner": "Sana Qureshi",
+    "deadline": "2026-12-20",
+    "priority": "High",
+    "status": "Not Started",
+    "comments": [],
+    "is_simulated": true
+  },
+  {
+    "id": "task_7",
+    "title": "Pilot \u20b9100 refundable deposit at confirmation (test segment only)",
+    "campaign_id": "camp_conversion",
+    "owner": "Sana Qureshi",
+    "deadline": "2027-01-05",
+    "priority": "Medium",
+    "status": "Not Started",
+    "comments": [],
+    "is_simulated": true
+  },
+  {
+    "id": "task_8",
+    "title": "Weekly funnel review with growth team",
+    "campaign_id": null,
+    "owner": "Pratham Pandit",
+    "deadline": "2026-12-01",
+    "priority": "Medium",
+    "status": "Not Started",
+    "comments": [],
+    "is_simulated": true
+  }
+]
